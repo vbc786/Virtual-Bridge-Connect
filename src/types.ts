@@ -1,57 +1,105 @@
-export interface Lead {
+export type LeadStatus = 'New' | 'Contacted' | 'Proposal Sent' | 'Closed';
+
+export interface LeadRecord {
   id: string;
   name: string;
   email: string;
-  projectDescription?: string;
-  budget?: string;
-  chosenStack?: string;
-  dateTime?: string;
-  selectedTags?: string[];
-  status: 'new' | 'analyzing' | 'scheduled' | 'reviewed' | 'archived';
-  createdAt: any; // Can be Date or Firestore Timestamp
-  updatedAt?: any;
+  phone: string;
+  services: string[];
+  budget: string;
+  multiBusiness: boolean;
+  brief: string;
+  referralSource: string;
+  status: LeadStatus;
+  createdAt: string;
+  updatedAt?: string;
 }
 
-export interface AuditLog {
+export type ReviewStatus = 'Approved' | 'Pending' | 'Hidden';
+
+export interface ClientReview {
   id: string;
-  action: string;
-  details?: string;
-  timestamp: any;
+  clientName: string;
+  company: string;
+  email: string;
+  serviceType: string;
+  rating: number;
+  feedback: string;
+  status: ReviewStatus;
+  createdAt: string;
 }
 
-export interface ServiceItem {
+export type RouteView =
+  | 'home'
+  | 'services'
+  | 'stacks'
+  | 'mobility'
+  | 'integration'
+  | 'marketing'
+  | 'contact'
+  | 'partner'
+  | 'admin';
+
+export interface RouteState {
+  view: RouteView;
+  partnerSlug: string;
+  partnerDisplayName: string;
+}
+
+export interface CoreService {
   id: string;
   title: string;
-  category: string;
-  icon: string; // lucide icon name
-  description: string;
-  features: string[];
-  pricingRange: string;
+  summary: string;
+  deliverables: string[];
+  typicalTimeline: string;
+  startingScope: string;
+  featured?: boolean;
 }
 
-export interface TechStackItem {
+export interface StackEntry {
   id: string;
   name: string;
-  category: 'CMS' | 'Frontend' | 'Mobile' | 'Automation';
-  icon: string;
+  category: 'Frontend' | 'Backend & Cloud' | 'CMS & Commerce' | 'AI & Automation';
   description: string;
-  benefits: string[];
-  popularity: string; // e.g. "9.8/10 Dev Choice"
+  strengths: string[];
 }
 
-export interface ConsultingDiagram {
+export interface MobilityItem {
   id: string;
   title: string;
-  systemFlow: string[];
-  integrations: string[];
-  roiEstimate: string;
+  subtitle: string;
+  description: string;
+  capabilities: string[];
 }
 
-export interface CampaignFramework {
+export interface TopologyNode {
   id: string;
-  name: string;
+  label: string;
+  layer: string;
+  x: number;
+  y: number;
+  summary: string;
+  technologies: string[];
+  outcome: string;
+}
+
+export interface GrowthFramework {
+  id: string;
+  title: string;
   channel: string;
   description: string;
-  roiMultiplier: number;
   tactics: string[];
+  outcome: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface ToastNotice {
+  id: string;
+  message: string;
+  tone: 'emerald' | 'cyan' | 'amber';
 }
